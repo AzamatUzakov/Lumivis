@@ -329,6 +329,36 @@ const t = useTranslations(lang);
           </div>
         </a>
       </li>
+
+      <!-- 10: Окулопластическая хирургия (2x1 on Desktop) -->
+      <li class="bento-item bento-item--oculoplastics reveal">
+        <a href="#booking-form-section" class="bento-card bento-card--interactive bento-card--oculoplastics" aria-label={t("services.10.title")}>
+          <div class="bento-card__top">
+            <div class="bento-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+                <path d="M5 7.5C7.2 5.4 9.5 4.5 12 4.5s4.8.9 7 3"/>
+                <circle cx="12" cy="12" r="2.5"/>
+              </svg>
+            </div>
+            <span class="bento-num" aria-hidden="true">10</span>
+          </div>
+
+          <div class="bento-card__body">
+            <h3 class="bento-title" data-i18n="services.10.title">{t("services.10.title")}</h3>
+            <p class="bento-text" data-i18n="services.10.text">
+              {t("services.10.text")}
+            </p>
+          </div>
+
+          <div class="bento-card__arrow" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="7" y1="17" x2="17" y2="7"/>
+              <polyline points="7 7 17 7 17 17"/>
+            </svg>
+          </div>
+        </a>
+      </li>
     </ul>
 
     <!-- Bottom CTA Bar -->
@@ -909,7 +939,8 @@ const t = useTranslations(lang);
 
   .bento-item--rn,
   .bento-item--diag,
-  .bento-item--prosthesis {
+  .bento-item--prosthesis,
+  .bento-item--oculoplastics {
     grid-column: span 2;
   }
 
@@ -947,7 +978,7 @@ const t = useTranslations(lang);
       "rn   rn   diag diag"
       "rn   rn   squint amb"
       "kids glasses dry tear"
-      "prosthesis prosthesis prosthesis prosthesis";
+      "prosthesis prosthesis oculoplastics oculoplastics";
     gap: 14px;
   }
 
@@ -966,48 +997,23 @@ const t = useTranslations(lang);
   .bento-item--dry { grid-area: dry; }
   .bento-item--tear { grid-area: tear; }
   .bento-item--prosthesis { grid-area: prosthesis; }
+  .bento-item--oculoplastics { grid-area: oculoplastics; }
 
-  /* Full-width banner layout for Card 09 */
-  .bento-card--prosthesis {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-    padding: 16px 20px;
+  /* Two-column wide cards for 09 and 10 */
+  .bento-card--prosthesis,
+  .bento-card--oculoplastics {
+    padding: 18px 20px;
     background: #ffffff;
   }
 
-  .bento-card--prosthesis .bento-card__top {
-    margin-bottom: 0;
-    gap: 12px;
-    flex-shrink: 0;
+  .bento-card--prosthesis .bento-title,
+  .bento-card--oculoplastics .bento-title {
+    font-size: 1.02rem;
   }
 
-  .bento-card--prosthesis .bento-card__body {
-    flex: 1;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .bento-card--prosthesis .bento-title {
-    font-size: 0.98rem;
-    white-space: nowrap;
-    margin: 0;
-    flex-shrink: 0;
-  }
-
-  .bento-card--prosthesis .bento-text {
-    font-size: 0.82rem;
-    margin: 0;
-    color: #5b6b8a;
-  }
-
-  .bento-card--prosthesis .bento-card__arrow {
-    align-self: center;
-    margin-top: 0;
-    flex-shrink: 0;
+  .bento-card--prosthesis .bento-text,
+  .bento-card--oculoplastics .bento-text {
+    font-size: 0.85rem;
   }
 
   /* Disable hyphenation on desktop */
