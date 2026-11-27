@@ -4,6 +4,7 @@ import type { Lang } from "../i18n/translations";
 import { useTranslations } from "../i18n/utils";
 import {
   formatPrice,
+  type ServiceItem,
   DIAGNOSTIC_SERVICES,
   TREATMENT_SERVICES,
   PLEOPTICS_SERVICES,
@@ -21,6 +22,16 @@ interface Props {
 const { lang = "ru" } = Astro.props;
 const t = useTranslations(lang);
 const currency = t("price.currency");
+
+function hasBothEyesDiscount(item: ServiceItem): boolean {
+  return (
+    item.oneEye !== null &&
+    item.oneEye !== undefined &&
+    item.bothEyes !== null &&
+    item.bothEyes !== undefined &&
+    item.bothEyes < item.oneEye * 2
+  );
+}
 ---
 
 <section id="price" class="price-section section" aria-labelledby="price-title">
@@ -125,7 +136,12 @@ const currency = t("price.currency");
                           <td class="cell-price">
                             <span class="mobile-price-label">{t("price.col.both_eyes")}:</span>
                             {item.bothEyes !== null && item.bothEyes !== undefined ? (
-                              <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              <span class="price-value-wrap">
+                                {hasBothEyesDiscount(item) && (
+                                  <span class="price-discount-badge">{t("price.both_eyes_discount")}</span>
+                                )}
+                                <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              </span>
                             ) : (
                               <span class="price-dash">—</span>
                             )}
@@ -189,7 +205,12 @@ const currency = t("price.currency");
                           <td class="cell-price">
                             <span class="mobile-price-label">{t("price.col.both_eyes")}:</span>
                             {item.bothEyes !== null && item.bothEyes !== undefined ? (
-                              <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              <span class="price-value-wrap">
+                                {hasBothEyesDiscount(item) && (
+                                  <span class="price-discount-badge">{t("price.both_eyes_discount")}</span>
+                                )}
+                                <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              </span>
                             ) : (
                               <span class="price-dash">—</span>
                             )}
@@ -241,7 +262,12 @@ const currency = t("price.currency");
                           <td class="cell-price">
                             <span class="mobile-price-label">{t("price.col.both_eyes")}:</span>
                             {item.bothEyes !== null && item.bothEyes !== undefined ? (
-                              <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              <span class="price-value-wrap">
+                                {hasBothEyesDiscount(item) && (
+                                  <span class="price-discount-badge">{t("price.both_eyes_discount")}</span>
+                                )}
+                                <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              </span>
                             ) : (
                               <span class="price-dash">—</span>
                             )}
@@ -365,7 +391,12 @@ const currency = t("price.currency");
                           <td class="cell-price">
                             <span class="mobile-price-label">{t("price.col.both_eyes")}:</span>
                             {item.bothEyes !== null && item.bothEyes !== undefined ? (
-                              <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              <span class="price-value-wrap">
+                                {hasBothEyesDiscount(item) && (
+                                  <span class="price-discount-badge">{t("price.both_eyes_discount")}</span>
+                                )}
+                                <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              </span>
                             ) : (
                               <span class="price-dash">—</span>
                             )}
@@ -417,7 +448,12 @@ const currency = t("price.currency");
                           <td class="cell-price">
                             <span class="mobile-price-label">{t("price.col.both_eyes")}:</span>
                             {item.bothEyes !== null && item.bothEyes !== undefined ? (
-                              <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              <span class="price-value-wrap">
+                                {hasBothEyesDiscount(item) && (
+                                  <span class="price-discount-badge">{t("price.both_eyes_discount")}</span>
+                                )}
+                                <span class="num-tabular">{formatPrice(item.bothEyes)}</span>
+                              </span>
                             ) : (
                               <span class="price-dash">—</span>
                             )}
@@ -717,6 +753,28 @@ const currency = t("price.currency");
 .price-dash {
   color: var(--c-muted);
   font-weight: 400;
+}
+
+.price-value-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+.price-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--r-full);
+  background: rgba(13, 148, 136, 0.1);
+  border: 1px solid rgba(13, 148, 136, 0.25);
+  color: var(--c-teal);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
 }
 
 .mobile-price-label {
