@@ -124,6 +124,9 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     "equip.15.name": "Факоэмульсификатор CataRhex 3",
     "equip.15.desc": "Хирургическая система для факоэмульсификации катаракты",
     "equip.15.alt": "Факоэмульсификатор CataRhex 3 в офтальмологической клинике Lumivis Самарканд",
+    "equip.16.name": "Ультразвуковой A/B-сканер и пахиметр TOMEY UD-800",
+    "equip.16.desc": "Высокоточное A/B-сканирование, биометрия глаза и пахиметрия роговицы",
+    "equip.16.alt": "Ультразвуковой A/B-сканер и пахиметр TOMEY UD-800 в офтальмологической клинике Lumivis Самарканд",
     "equip.more": "Показать всё оборудование",
 
     "lenses.title": "Диагностические линзы",
@@ -605,6 +608,9 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     "equip.15.name": "CataRhex 3 Phacoemulsification System",
     "equip.15.desc": "Surgical system for cataract phacoemulsification",
     "equip.15.alt": "CataRhex 3 phacoemulsification system at Lumivis eye clinic Samarkand",
+    "equip.16.name": "TOMEY UD-800 Ultrasonic A/B Scanner & Pachymeter",
+    "equip.16.desc": "High-precision ocular A/B-scan imaging, biometry, and corneal pachymetry",
+    "equip.16.alt": "TOMEY UD-800 ultrasonic A/B scanner and pachymeter at Lumivis eye clinic Samarkand",
     "equip.more": "Show all equipment",
 
     "lenses.title": "Diagnostic Lenses",
@@ -1086,6 +1092,9 @@ export const TRANSLATIONS: Record<Lang, Record<string, string>> = {
     "equip.15.name": "CataRhex 3 fakoemulsifikatori",
     "equip.15.desc": "Kataraktani fakoemulsifikatsiya qilish uchun jarrohlik tizimi",
     "equip.15.alt": "Lumivis Samarqand oftalmologiya klinikasida CataRhex 3 fakoemulsifikatori",
+    "equip.16.name": "TOMEY UD-800 ultratovush A/B-skaneri va paximetri",
+    "equip.16.desc": "Ko'zning yuqori aniqlikdagi A/B-skanerlashi, biometriyasi va shox parda paximetriyasi",
+    "equip.16.alt": "Lumivis Samarqand oftalmologiya klinikasida TOMEY UD-800 ultratovush A/B-skaneri va paximetri",
     "equip.more": "Barcha uskunalarni ko'rsatish",
 
     "lenses.title": "Diagnostik linzalar",
